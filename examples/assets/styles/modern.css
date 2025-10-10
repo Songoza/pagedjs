@@ -1,0 +1,114 @@
+/* A4 page size */
+@page {
+  size: a4;
+  margin: 25mm;
+}
+
+/* Use a modern, clean sans-serif font */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-size: 11pt;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+h1 {
+  font-size: 2.5em;
+  break-before: page;
+  margin-bottom: 1.5em;
+}
+
+h2 {
+  font-size: 2em;
+}
+
+h3 {
+  font-size: 1.75em;
+}
+
+p {
+  margin-bottom: 1em;
+  text-align: justify;
+}
+
+/* Page numbers in the footer */
+@page {
+  @bottom-center {
+    content: counter(page);
+    font-size: 0.9em;
+    color: #888;
+  }
+}
+
+/* Chapter titles in the header */
+@page {
+    @top-right {
+        content: string(chapter-title, first-except);
+        font-size: 0.9em;
+        color: #888;
+    }
+}
+
+section h1 {
+  string-set: chapter-title content(text);
+}
+
+/* Remove some of the old styles */
+header + p:first-line {
+  text-transform: none !important;
+  font-variant: normal;
+  font-size: 1em;
+}
+
+p + p {
+  text-indent: 1.5em;
+}
+
+section {
+  break-before: page;
+}
+
+/* Remove some of the more decorative styles */
+.decoration-rw, .block-rw {
+  border: none;
+  padding: 0;
+  margin: 1em 0;
+}
+
+.headline-rw p {
+  text-align: left;
+  padding-top: 0;
+}
+
+.title-author-rw, .title-num-rw, .title-sub-rw {
+    text-align: left;
+    font-size: 1em;
+    margin-top: 0;
+    margin-bottom: 1em;
+}
+
+.epigraph-rw {
+    margin: 2em 0;
+    padding: 0 2em;
+    font-style: italic;
+}
+
+span.dropcap-rw {
+    float: left;
+    font-size: 3em;
+    line-height: 1;
+    margin-right: 0.1em;
+    font-weight: bold;
+}
+
+/* Hide some elements not needed for this template */
+.audio, #guide {
+    display: none;
+}

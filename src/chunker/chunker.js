@@ -126,6 +126,13 @@ class Chunker {
 		this.charsPerBreak = [];
 		this.maxChars;
 
+		this.rulesToDisable = [
+			"breakInside",
+			"overflow",
+			"overflowX",
+			"overflowY",
+		];
+
 		if (content) {
 			this.flow(content, renderTo);
 		}
@@ -145,13 +152,6 @@ class Chunker {
 		this.pageTemplate.innerHTML = TEMPLATE;
 
 	}
-
-	rulesToDisable = [
-		'breakInside',
-		'overflow',
-		'overflowX',
-		'overflowY',
-	];
 
 	recordRulesToDisable() {
 		for (var i in document.styleSheets) {

@@ -1,12 +1,11 @@
+import { readFileSync } from "fs";
 import { nodeResolve } from "@rollup/plugin-node-resolve";
 import commonjs from "@rollup/plugin-commonjs";
 import json from "@rollup/plugin-json";
 import terser from "@rollup/plugin-terser";
 import license from "rollup-plugin-license";
 
-import pkg from "./package.json" assert {
-  type: 'json'
-};
+const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'));
 
 const plugins = [
 	nodeResolve({
